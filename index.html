@@ -60,8 +60,8 @@ h2{font-size:24px;color:var(--fg)}
 .group p{margin-top:4px;font-size:14px;color:var(--muted-fg)}
 .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:0 20px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .car::-webkit-scrollbar{display:none}
-.slide{flex:0 0 78vw;max-width:360px;scroll-snap-align:center;background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow-soft)}
-.slide .ph{aspect-ratio:2/3}
+.slide{flex:0 0 88vw;max-width:560px;scroll-snap-align:center;background:var(--card);border-radius:24px;padding:16px;box-shadow:var(--shadow-soft)}
+.slide .ph{aspect-ratio:3/2}
 .mimg{width:100%;height:auto;border-radius:16px;border:1px solid var(--border);background:var(--card)}
 .slide p{margin-top:16px;font-size:14px;color:var(--fg)}
 .arrows{margin-top:12px;display:flex;justify-content:center;gap:16px}
@@ -385,7 +385,7 @@ var B=[
 ];
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
-var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="600" height="900" alt="Ficha visual: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div><div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver fichas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais fichas">›</button></div></div>'});
+var h="";G.forEach(function(g,gi){h+='<div class="group"><h3>'+g[0]+' '+e(g[1])+'</h3><p>'+e(g[2])+'</p><div class="car" id="c'+gi+'">';g[3].forEach(function(m){var n=String(m[0]).padStart(2,"0"),src='img/mapas/mapa-'+n+'.webp';h+='<div class="slide"><img class="mimg" data-ph="'+src+'" src="'+src+'" width="900" height="600" alt="Ficha visual: '+e(m[1])+'" loading="lazy" decoding="async"><p>'+e(m[1])+'</p></div>'});h+='</div><div class="arrows"><button type="button" data-c="c'+gi+'" data-d="-1" aria-label="Ver fichas anteriores">‹</button><button type="button" data-c="c'+gi+'" data-d="1" aria-label="Ver mais fichas">›</button></div></div>'});
 document.getElementById("groups").innerHTML=h;
 document.getElementById("groups").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var c=document.getElementById(b.dataset.c),s=c.firstElementChild,d=+b.dataset.d;if(!s)return;var max=c.scrollWidth-c.clientWidth,step=s.offsetWidth+16;if(d>0&&c.scrollLeft>=max-4){c.scrollTo({left:0,behavior:"smooth"});return}if(d<0&&c.scrollLeft<=4){c.scrollTo({left:max,behavior:"smooth"});return}c.scrollTo({left:Math.max(0,Math.min(max,c.scrollLeft+step*d)),behavior:"smooth"})});
 

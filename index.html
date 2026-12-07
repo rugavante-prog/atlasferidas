@@ -150,11 +150,11 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2047149919288328');
+fbq('init', '1702006361463183');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2047149919288328&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1702006361463183&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 <script>
@@ -406,7 +406,7 @@ function tick(){var n=new Date(),end=new Date(n);end.setHours(23,59,59,0);if(end
 tick();setInterval(tick,1000);
 
 /* Checkout: Pixel InitiateCheckout + repassa UTMs */
-document.querySelectorAll("a.checkout").forEach(function(a){var p=a.dataset.plan,d=CHECKOUT[p];if(d)a.setAttribute("href",d);a.addEventListener("click",function(ev){var d=CHECKOUT[p];if(!d)return;ev.preventDefault();try{fbq("track","InitiateCheckout",{value:VALOR[p],currency:"BRL"})}catch(_){}redirectWithParams(d)})});
+document.querySelectorAll("a.checkout").forEach(function(a){var p=a.dataset.plan;a.addEventListener("click",function(ev){var d=CHECKOUT[p];if(!d)return;ev.preventDefault();try{fbq("track","InitiateCheckout",{value:VALOR[p],currency:"BRL"})}catch(_){}redirectWithParams(d)})});
 })();
 </script>
 </body>
